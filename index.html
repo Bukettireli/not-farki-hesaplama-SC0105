@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okul Başarı Ölçüm Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Okul Başarı Ölçüm Sistemi</h1>
+            <p class="subtitle">En Yüksek ve En Düşük Not Farkı Analizi</p>
+        </header>
+
+        
+        <div class="aciklama-panel">
+            <div class="aciklama-icon">🎓</div>
+            <div class="aciklama-metin">
+                <h3>Sistem Açıklaması</h3>
+                <p>Sınıflardaki en yüksek ve en düşük not arasındaki farkı hesaplayarak, 
+                başarı dağılımını ölçün. Bu fark, sınıfın homojenliğini ve öğretmenin 
+                etkinliğini değerlendirmede kullanılır.</p>
+            </div>
+        </div>
+
+       
+        <div class="istatistik-panel">
+            <div class="istatistik-kart">
+                <div class="istatistik-icon">🏫</div>
+                <div class="istatistik-baslik">Toplam Sınıf</div>
+                <div class="istatistik-sayi" id="toplam-sinif">0</div>
+            </div>
+            <div class="istatistik-kart">
+                <div class="istatistik-icon">📈</div>
+                <div class="istatistik-baslik">Ortalama Fark</div>
+                <div class="istatistik-sayi" id="ortalama-fark">0.0</div>
+            </div>
+            <div class="istatistik-kart">
+                <div class="istatistik-icon">🔝</div>
+                <div class="istatistik-baslik">En Büyük Fark</div>
+                <div class="istatistik-sayi" id="en-buyuk-fark">0.0</div>
+            </div>
+        </div>
+
+        <div class="ekle-panel">
+            <h2>➕ Sınıf Ekle</h2>
+            <div class="form-group">
+                <label for="sinif-adi">Sınıf Adı:</label>
+                <input 
+                    type="text" 
+                    id="sinif-adi" 
+                    placeholder="Örn: 9-A"
+                    class="form-input"
+                >
+            </div>
+            <div class="form-group">
+                <label for="notlar-input">Notlar (virgülle ayırın):</label>
+                <input 
+                    type="text" 
+                    id="notlar-input" 
+                    placeholder="Örn: 85, 92, 78, 95, 88"
+                    class="form-input"
+                >
+            </div>
+            <div class="button-group">
+                <button onclick="sinifEkle()" class="ekle-btn">Ekle</button>
+                <button onclick="ornekSinifEkle()" class="ornek-btn">
+                    🎲 5 Örnek Sınıf Ekle
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="grafik-panel">
+            <h2>📊 Not Farkı Grafiği</h2>
+            <div id="grafik-container" class="grafik-container">
+                <p class="bos-mesaj">Henüz sınıf eklenmedi</p>
+            </div>
+        </div>
+
+        <div class="liste-panel">
+            <h2>📋 Sınıf Detayları</h2>
+            <div id="sinif-listesi" class="sinif-listesi">
+                <p class="bos-mesaj">Henüz sınıf eklenmedi</p>
+            </div>
+        </div>
+
+        <button onclick="sifirla()" class="sifirla-btn">🔄 Sıfırla</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
